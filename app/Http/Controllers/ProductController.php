@@ -11,13 +11,19 @@ class ProductController extends Controller
     /**
      * Display a listing of the resource.
      */
-    public function index()
+    public function index(Request $request)
     {
-        $products = Product::all()->map(function ($product) {
+        $query = $request->input('search');
+        $products = Product::where('studentId', 'LIKE', "%$query%")->orWhere('name', 'LIKE', "%$query%")->orWhere('course', 'LIKE', "%$query%")->orWhere('course', 'LIKE', "%$query%")->get()->map(function ($product) {
             $product->qr = QrCode::size(100)->generate(route('products.show', $product->id));
 
             return $product;
         });
+        // $products = Product::all()->map(function ($product) {
+        //     $product->qr = QrCode::size(100)->generate(route('products.show', $product->id));
+
+        //     return $product;
+        // });
 
         return view('products.index', compact('products'));
     }
@@ -76,8 +82,8 @@ class ProductController extends Controller
     {
         $request->validate([
             'name' => 'required',
-            'course' => $product->course,
-            'yearLevel' => $product->yearLevel,
+            'course' => 'required',
+            'yearLevel' => 'required|numeric',
         ]);
         $product->update($request->all());
 

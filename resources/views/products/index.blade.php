@@ -4,7 +4,14 @@
 {{ session('success') }}
 <br>
 @endif
-<a href="{{ route('products.create') }}" class="btn btn-primary">Create</a>
+<a href="{{ route('products.create') }}" class="btn btn-primary">Create</a><hr>
+<form action="{{ route('products.index') }}" method="GET">
+    <div class="input-group">
+        <input class="form-control col-1" type="text" name="search" value="{{ request('search') }}">
+        <button type="submit" class="btn btn-primary col-1">Search</button>
+    </div>
+    
+</form>
 <table class="table">
   <thead>
     <tr>
