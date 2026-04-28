@@ -4,12 +4,14 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
 
-class Product extends Model
+class Student extends Model
 {
     protected $fillable = [
         'name',
         'studentId',
         'course',
+        'major',
+        'image',
         'yearLevel',
     ];
 }

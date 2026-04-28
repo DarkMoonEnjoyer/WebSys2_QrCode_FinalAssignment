@@ -7,7 +7,7 @@
     <title>QR Code CRUD</title>
     <link rel="stylesheet" href="{{ asset('css/bootstrap.min.css') }}">
 </head>
-<body>
+<body class="text-bg-dark p-3">
     <div class="container mt-4">
         @yield('content')
     </div>
